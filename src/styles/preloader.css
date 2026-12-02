@@ -1,0 +1,427 @@
+/* ==========================================================================
+   Launch animation / preloader
+   ========================================================================== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #05060b;
+  will-change: clip-path;
+}
+
+.preloader-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(62% 58% at 50% 46%, rgba(124, 92, 255, 0.13), transparent 68%),
+    #05060b;
+}
+
+.preloader-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.38;
+}
+
+.preloader-blob-1 {
+  top: -170px;
+  left: -110px;
+  width: 500px;
+  height: 500px;
+  background: #4c1d95;
+  animation: drift 15s ease-in-out infinite alternate;
+}
+
+.preloader-blob-2 {
+  right: -90px;
+  bottom: -160px;
+  width: 440px;
+  height: 440px;
+  background: #0e7490;
+  animation: drift 18s ease-in-out -5s infinite alternate-reverse;
+}
+
+.preloader-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 8%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, #000 8%, transparent 72%);
+}
+
+.preloader-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  box-shadow: 0 0 220px 140px rgba(124, 92, 255, 0.09);
+}
+
+.preloader-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px clamp(22px, 4vw, 54px);
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.preloader-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.preloader-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  color: var(--violet-light);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0;
+}
+
+.preloader-brand-dot {
+  color: var(--cyan);
+}
+
+.preloader-top-note {
+  opacity: 0.72;
+}
+
+.preloader-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px 120px;
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s var(--ease);
+}
+
+.preloader.is-leaving .preloader-top,
+.preloader.is-leaving .preloader-center {
+  opacity: 0;
+  transform: translateY(-16px);
+}
+
+.loader-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  margin-bottom: 38px;
+}
+
+.loader-halo {
+  position: absolute;
+  inset: -44px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 92, 255, 0.24), transparent 64%);
+  filter: blur(18px);
+  animation: breathe 3.4s ease-in-out infinite;
+}
+
+.loader-arc {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 58%,
+    rgba(139, 92, 246, 0.85) 76%,
+    rgba(34, 211, 238, 0.95) 90%,
+    transparent 100%
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  animation: spin 2.8s linear infinite;
+}
+
+.loader-orbit {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+}
+
+.loader-orbit-1 {
+  inset: -27px;
+}
+
+.loader-orbit-2 {
+  inset: -45px;
+  border-color: rgba(139, 92, 246, 0.14);
+  border-style: dashed;
+  animation: spin 24s linear infinite reverse;
+}
+
+.loader-core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.015));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 24px 60px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(10px);
+}
+
+.loader-core svg {
+  width: 44px;
+  height: 44px;
+}
+
+.loader-copy {
+  text-align: center;
+}
+
+.loader-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.loader-word {
+  display: flex;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+  font-size: clamp(2.15rem, 5.2vw, 3.65rem);
+  letter-spacing: 0.16em;
+}
+
+.loader-word.is-accent {
+  font-weight: 400;
+  letter-spacing: 0.07em;
+}
+
+.loader-word.is-accent .loader-char {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.loader-char-mask {
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.loader-char {
+  display: inline-block;
+}
+
+.loader-tagline {
+  margin-top: 20px;
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.loader-tagline span {
+  margin-inline: 6px;
+  color: var(--violet-light);
+}
+
+.loader-progress {
+  position: absolute;
+  bottom: clamp(22px, 4.5vh, 42px);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: min(430px, 82vw);
+}
+
+.loader-meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.loader-phase {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.loader-pct {
+  display: flex;
+  align-items: flex-start;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.loader-pct i {
+  margin-top: 2px;
+  margin-left: 2px;
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.loader-track {
+  position: relative;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.loader-track-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: var(--grad);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.6);
+  transition: width 0.08s linear;
+}
+
+.loader-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.loader-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+
+.loader-skip:hover {
+  color: var(--text);
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@media (max-width: 640px) {
+  .preloader-top-note {
+    display: none;
+  }
+
+  .preloader-top-year {
+    margin-left: auto;
+  }
+
+  .preloader-center {
+    padding-bottom: 130px;
+  }
+
+  .loader-word {
+    font-size: clamp(1.9rem, 8vw, 2.7rem);
+  }
+
+  .loader-mark {
+    margin-bottom: 30px;
+  }
+
+  .loader-tagline {
+    letter-spacing: 0.22em;
+  }
+}
+
+@media (max-height: 720px) {
+  .loader-mark {
+    width: 84px;
+    height: 84px;
+    margin-bottom: 24px;
+  }
+
+  .loader-core {
+    width: 66px;
+    height: 66px;
+    border-radius: 20px;
+  }
+
+  .loader-core svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .loader-word {
+    font-size: 2rem;
+  }
+
+  .loader-tagline {
+    margin-top: 14px;
+  }
+
+  .loader-progress {
+    gap: 8px;
+  }
+}
