@@ -3,10 +3,12 @@ import {
   motion,
   useMotionValue,
   useReducedMotion,
+  useScroll,
   useSpring,
   useTransform,
 } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, Check, Star } from 'lucide-react'
+import Magnetic from './ui/Magnetic'
 import { TEAM } from '../data/site'
 
 const EASE = [0.22, 1, 0.36, 1]
@@ -29,9 +31,12 @@ const lineVariant = {
 export default function Hero({ introDone }) {
   const reduce = useReducedMotion()
   const ready = introDone || reduce
+  const heroRef = useRef(null)
   const visualRef = useRef(null)
   const pointerX = useMotionValue(0)
   const pointerY = useMotionValue(0)
+  const spotX = useMotionValue(0)
+  const spotY = useMotionValue(0)
   const rotateX = useSpring(useTransform(pointerY, [-0.5, 0.5], [7, -7]), {
     stiffness: 130,
     damping: 18,
@@ -40,6 +45,28 @@ export default function Hero({ introDone }) {
     stiffness: 130,
     damping: 18,
   })
+  const spotSpringX = useSpring(spotX, { stiffness: 60, damping: 20, mass: 0.6 })
+  const spotSpringY = useSpring(spotY, { stiffness: 60, damping: 20, mass: 0.6 })
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  })
+  const bgY = useTransform(scrollYProgress, [0, 1], [0, 90])
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.14])
+  const windowY = useTransform(scrollYProgress, [0, 1], [0, -46])
+
+  const onHeroMove = (event) => {
+    if (reduce || !heroRef.current) return
+    const rect = heroRef.current.getBoundingClientRect()
+    spotX.set(((event.clientX - rect.left) / rect.width - 0.5) * 64)
+    spotY.set(((event.clientY - rect.top) / rect.height - 0.5) * 42)
+  }
+
+  const onHeroLeave = () => {
+    spotX.set(0)
+    spotY.set(0)
+  }
 
   const onVisualMove = (event) => {
     if (reduce || !visualRef.current) return
@@ -54,15 +81,25 @@ export default function Hero({ introDone }) {
   }
 
   return (
-    <section className="hero" id="home">
-      <div className="hero-bg" aria-hidden="true">
+    <section
+      className="hero"
+      id="home"
+      ref={heroRef}
+      onMouseMove={onHeroMove}
+      onMouseLeave={onHeroLeave}
+    >
+      <motion.div
+        className="hero-bg"
+        aria-hidden="true"
+        style={{ y: bgY, scale: bgScale }}
+      >
         <span className="aurora aurora-1" />
         <span className="aurora aurora-2" />
         <span className="aurora aurora-3" />
         <span className="hero-grid" />
-        <span className="hero-spot" />
+        <motion.span className="hero-spot" style={{ x: spotSpringX, y: spotSpringY }} />
         <span className="hero-scan" />
-      </div>
+      </motion.div>
 
       <div className="container hero-inner">
         <motion.div
@@ -104,16 +141,16 @@ export default function Hero({ introDone }) {
           </motion.p>
 
           <motion.div variants={fade} className="hero-ctas">
-            <a href="#contact" className="btn btn--primary">
+            <Magnetic as="a" href="#contact" className="btn btn--primary" strength={0.22}>
               Start a project
               <span className="btn-icon">
                 <ArrowUpRight size={16} aria-hidden="true" />
               </span>
-            </a>
-            <a href="#work" className="btn btn--ghost">
+            </Magnetic>
+            <Magnetic as="a" href="#work" className="btn btn--ghost" strength={0.22}>
               Explore our work
               <ArrowDown size={15} aria-hidden="true" />
-            </a>
+            </Magnetic>
           </motion.div>
 
           <motion.div variants={fade} className="hero-proof">
@@ -150,7 +187,7 @@ export default function Hero({ introDone }) {
 
           <motion.div
             className="code-window"
-            style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+            style={{ rotateX, rotateY, y: windowY, transformStyle: 'preserve-3d' }}
           >
             <div className="code-top">
               <div className="code-dots" aria-hidden="true">

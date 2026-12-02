@@ -58,8 +58,10 @@ export default function Contact() {
     const nextErrors = validate()
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) {
-      const first = document.querySelector('.contact-form [aria-invalid="true"]')
-      first?.focus()
+      window.requestAnimationFrame(() => {
+        const first = document.querySelector('.contact-form [aria-invalid="true"]')
+        first?.focus()
+      })
       return
     }
     setStatus('sending')

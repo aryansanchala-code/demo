@@ -2,22 +2,37 @@
   "name": "techwebdeveloper-studio",
   "private": true,
   "version": "1.0.0",
-  "type": "module",
-  "description": "TechWebDeveloper — a premium digital product studio. React + Vite.",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
+  "description": "TechWebDeveloper — a premium digital product studio. Built with React.",
+  "homepage": ".",
   "dependencies": {
     "framer-motion": "^12.23.24",
     "lucide-react": "^0.553.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "react-scripts": "5.0.1"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "dev": "react-scripts start",
+    "build": "react-scripts build",
+    "preview": "node scripts/serve.mjs",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "verify": "node scripts/verify.mjs"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^5.1.0",
-    "playwright-core": "^1.65.2",
-    "vite": "^7.2.2"
+    "playwright-core": "^1.65.2"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
   }
 }

@@ -1,9 +1,14 @@
+import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Plus } from 'lucide-react'
 import SectionHeader from './ui/SectionHeader'
 import Reveal from './ui/Reveal'
 import { PROCESS } from '../data/site'
 
+const EASE = [0.22, 1, 0.36, 1]
+
 export default function Process() {
+  const reduce = useReducedMotion()
+
   return (
     <section className="section process" id="process">
       <div className="container">
@@ -41,7 +46,15 @@ export default function Process() {
                     <span className="process-node">
                       <Icon size={17} strokeWidth={1.7} />
                     </span>
-                    {index < PROCESS.length - 1 && <span className="process-line" />}
+                    {index < PROCESS.length - 1 && (
+                      <motion.span
+                        className="process-line"
+                        initial={reduce ? false : { scaleX: 0 }}
+                        whileInView={{ scaleX: 1 }}
+                        viewport={{ once: true, amount: 0.5 }}
+                        transition={{ duration: 0.9, delay: 0.15 + index * 0.1, ease: EASE }}
+                      />
+                    )}
                   </div>
                   <span className="process-number">{step.step}</span>
                   <h3>{step.title}</h3>

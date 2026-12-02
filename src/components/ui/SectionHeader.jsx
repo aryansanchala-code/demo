@@ -10,7 +10,7 @@ export default function SectionHeader({ index, eyebrow, title, lead, center = fa
           {eyebrow}
         </span>
       </Reveal>
-      <Reveal delay={0.08}>
+      <Reveal delay={0.08} blur={7}>
         <h2 className="section-title">{title}</h2>
       </Reveal>
       {lead && (

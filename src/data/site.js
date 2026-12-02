@@ -9,6 +9,7 @@ import {
   ShoppingBag,
   Smartphone,
 } from 'lucide-react'
+import { asset } from '../utils/asset'
 
 export const NAV_LINKS = [
   { label: 'Home', href: '#home' },
@@ -85,7 +86,6 @@ export const PROJECTS = [
     subtitle: 'A calmer way to manage money at scale.',
     category: 'Web App',
     year: '2026',
-    image: '/images/project-1.jpg',
     tags: ['React', 'Node.js', 'D3.js'],
     featured: true,
     summary:
@@ -103,7 +103,6 @@ export const PROJECTS = [
     subtitle: 'Editorial commerce for a modern fashion house.',
     category: 'E-Commerce',
     year: '2025',
-    image: '/images/project-2.jpg',
     tags: ['Next.js', 'Shopify', 'Motion'],
     summary:
       'A modern fashion house needed a digital flagship as considered as its tailoring. We designed an editorial, motion-led storefront on a headless Shopify build that loads instantly and lets the clothes do the talking.',
@@ -120,7 +119,6 @@ export const PROJECTS = [
     subtitle: 'An AI copilot that reads your books.',
     category: 'SaaS',
     year: '2026',
-    image: '/images/project-3.jpg',
     tags: ['React', 'OpenAI', 'Supabase'],
     summary:
       'Ledgerly had a powerful AI finance engine and a product that was hard to explain. We shaped the story, designed the copilot experience and shipped a polished SaaS platform in twelve weeks.',
@@ -137,7 +135,6 @@ export const PROJECTS = [
     subtitle: 'Training plans that adapt to your day.',
     category: 'Mobile',
     year: '2025',
-    image: '/images/project-4.jpg',
     tags: ['React Native', 'Expo', 'Firebase'],
     summary:
       'PulseFit wanted training to feel less like admin and more like momentum. We designed and built a mobile experience with adaptive plans, beautiful progress visuals and a streak system that keeps people moving.',
@@ -191,7 +188,7 @@ export const TEAM = [
   {
     name: 'Sofia Marlow',
     role: 'Founder & Creative Director',
-    image: '/images/team-1.jpg',
+    image: asset('/images/team-1.jpg'),
     bio: 'Sets the vision. Obsessed with the last 5% of detail.',
     socials: [
       { label: 'LinkedIn', href: 'https://linkedin.com', icon: 'linkedin' },
@@ -201,7 +198,7 @@ export const TEAM = [
   {
     name: 'Kenji Sato',
     role: 'Lead Engineer',
-    image: '/images/team-2.jpg',
+    image: asset('/images/team-2.jpg'),
     bio: 'Turns ambitious ideas into fast, resilient architecture.',
     socials: [
       { label: 'GitHub', href: 'https://github.com', icon: 'github' },
@@ -211,7 +208,7 @@ export const TEAM = [
   {
     name: 'Zuri Bennett',
     role: 'Head of Design',
-    image: '/images/team-3.jpg',
+    image: asset('/images/team-3.jpg'),
     bio: 'Makes complex products feel human and unmistakably yours.',
     socials: [
       { label: 'Dribbble', href: 'https://dribbble.com', icon: 'dribbble' },
@@ -221,7 +218,7 @@ export const TEAM = [
   {
     name: 'Mateo Alvarez',
     role: 'Full-Stack Lead',
-    image: '/images/team-4.jpg',
+    image: asset('/images/team-4.jpg'),
     bio: 'Ships features end-to-end without sacrificing sleep or quality.',
     socials: [
       { label: 'GitHub', href: 'https://github.com', icon: 'github' },
@@ -242,7 +239,7 @@ export const TESTIMONIALS = [
   },
   {
     quote:
-      'The rare studio that designs beautifully *and* engineers properly. Every sprint ended with something real we could click, test and ship.',
+      'The rare studio that designs beautifully and engineers properly. Every sprint ended with something real we could click, test and ship.',
     name: 'Daniel Okafor',
     role: 'Founder',
     company: 'Atelier Noor',

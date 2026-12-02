@@ -8,15 +8,18 @@ import { PROJECTS, WORK_FILTERS } from '../data/site'
 
 const EASE = [0.22, 1, 0.36, 1]
 
-function WorkCard({ project, onOpen }) {
+function WorkCard({ project, onOpen, index = 0 }) {
   const reduce = useReducedMotion()
   const [tilt, setTilt] = useState('')
 
   const handleMove = (event) => {
     if (reduce) return
-    const rect = event.currentTarget.getBoundingClientRect()
+    const frame = event.currentTarget
+    const rect = frame.getBoundingClientRect()
     const px = (event.clientX - rect.left) / rect.width - 0.5
     const py = (event.clientY - rect.top) / rect.height - 0.5
+    frame.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+    frame.style.setProperty('--my', `${event.clientY - rect.top}px`)
     setTilt(`perspective(1200px) rotateX(${(-py * 4.5).toFixed(2)}deg) rotateY(${(px * 5.5).toFixed(2)}deg)`)
   }
 
@@ -27,7 +30,7 @@ function WorkCard({ project, onOpen }) {
       initial={reduce ? false : { opacity: 0, y: 28 }}
       animate={{ opacity: 1, y: 0 }}
       exit={reduce ? undefined : { opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.55, ease: EASE }}
+      transition={{ duration: 0.55, delay: Math.min(index * 0.07, 0.28), ease: EASE }}
     >
       <div
         className="work-frame"
@@ -114,7 +117,6 @@ export default function Work() {
       document.body.classList.remove('case-open')
       window.removeEventListener('keydown', onKey)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active])
 
   const goToContact = (event) => {
@@ -180,8 +182,8 @@ export default function Work() {
 
         <motion.div layout className="work-grid">
           <AnimatePresence mode="popLayout" initial={false}>
-            {filtered.map((project) => (
-              <WorkCard key={project.id} project={project} onOpen={openCase} />
+            {filtered.map((project, index) => (
+              <WorkCard key={project.id} project={project} onOpen={openCase} index={index} />
             ))}
           </AnimatePresence>
         </motion.div>

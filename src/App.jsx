@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { MotionConfig } from 'framer-motion'
 import Preloader from './components/Preloader'
 import Head from './components/Head'
 import Home from './components/Home'
@@ -22,23 +23,25 @@ export default function App() {
   const handleFinish = useCallback(() => setShowPreloader(false), [])
 
   return (
-    <div className="app">
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
+    <MotionConfig reducedMotion="user">
+      <div className="app">
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
 
-      {showPreloader && <Preloader onReveal={handleReveal} onFinish={handleFinish} />}
+        {showPreloader && <Preloader onReveal={handleReveal} onFinish={handleFinish} />}
 
-      <ScrollProgress />
-      <Cursor />
-      <Head />
+        <ScrollProgress />
+        <Cursor />
+        <Head />
 
-      <main id="main">
-        <Home introDone={introDone} />
-      </main>
+        <main id="main">
+          <Home introDone={introDone} />
+        </main>
 
-      <Footer />
-      <BackToTop />
-    </div>
+        <Footer />
+        <BackToTop />
+      </div>
+    </MotionConfig>
   )
 }

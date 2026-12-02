@@ -1,0 +1,205 @@
+/* ==========================================================================
+   Motion polish
+   ========================================================================== */
+
+/* Let Framer Motion own the transform on magnetic controls so the spring
+   never fights a CSS transform transition. */
+[data-magnetic='true'] {
+  will-change: transform;
+  transition-property: background, border-color, box-shadow, color, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   Hero depth
+   -------------------------------------------------------------------------- */
+.hero-bg {
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+
+.hero-spot,
+.code-window {
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   Work cards — pointer-follow light + arrow detail
+   -------------------------------------------------------------------------- */
+.work-frame {
+  isolation: isolate;
+}
+
+.work-frame::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(167, 139, 250, 0.16),
+    transparent 62%
+  );
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.work-card:hover .work-frame::after {
+  opacity: 1;
+}
+
+.work-view svg {
+  transition: transform 0.35s var(--ease);
+}
+
+.work-card:hover .work-view svg {
+  transform: translate(2px, -2px);
+}
+
+/* --------------------------------------------------------------------------
+   Team portraits — slow light sweep on hover
+   -------------------------------------------------------------------------- */
+.team-photo::after {
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: -20%;
+  z-index: 1;
+  width: 38%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-160%) rotate(10deg);
+  transition:
+    transform 0.95s var(--ease),
+    opacity 0.5s ease;
+}
+
+.team-card:hover .team-photo::after {
+  opacity: 1;
+  transform: translateX(520%) rotate(10deg);
+}
+
+.team-index {
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   Testimonials — autoplay progress
+   -------------------------------------------------------------------------- */
+.testi-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.testi-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--violet), var(--cyan), var(--pink));
+  transform-origin: 0 50%;
+  animation: testimonial-progress 7.5s linear forwards;
+}
+
+.testi-card.is-paused .testi-progress span {
+  animation-play-state: paused;
+}
+
+@keyframes testimonial-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Process connector draw
+   -------------------------------------------------------------------------- */
+.process-line {
+  transform-origin: left center;
+}
+
+/* --------------------------------------------------------------------------
+   Ambient motion
+   -------------------------------------------------------------------------- */
+.contact-blob-1 {
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+.contact-blob-2 {
+  animation: drift 26s ease-in-out -6s infinite alternate-reverse;
+}
+
+.footer-glow {
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.about-float {
+  animation: bob 7s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Primary button sheen
+   -------------------------------------------------------------------------- */
+.btn--primary {
+  overflow: hidden;
+}
+
+.btn--primary::after {
+  position: absolute;
+  top: -60%;
+  bottom: -60%;
+  left: -35%;
+  width: 26%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  content: '';
+  pointer-events: none;
+  transform: translateX(-140%) rotate(14deg);
+  transition: transform 0.75s var(--ease);
+}
+
+.btn--primary:hover::after {
+  transform: translateX(620%) rotate(14deg);
+}
+
+/* --------------------------------------------------------------------------
+   Film grain — keeps the dark surfaces from feeling flat
+   -------------------------------------------------------------------------- */
+.app::after {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  content: '';
+  mix-blend-mode: overlay;
+  opacity: 0.035;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testi-progress,
+  .app::after,
+  .btn--primary::after {
+    display: none;
+  }
+}

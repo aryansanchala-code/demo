@@ -9,19 +9,27 @@ const EASE = [0.22, 1, 0.36, 1]
 export default function Testimonials() {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [direction, setDirection] = useState(1)
   const reduce = useReducedMotion()
   const active = TESTIMONIALS[index]
 
   useEffect(() => {
     if (paused || reduce) return undefined
     const timer = window.setInterval(() => {
+      setDirection(1)
       setIndex((current) => (current + 1) % TESTIMONIALS.length)
     }, 7500)
     return () => window.clearInterval(timer)
   }, [paused, reduce])
 
-  const go = (direction) => {
-    setIndex((current) => (current + direction + TESTIMONIALS.length) % TESTIMONIALS.length)
+  const go = (step) => {
+    setDirection(step)
+    setIndex((current) => (current + step + TESTIMONIALS.length) % TESTIMONIALS.length)
+  }
+
+  const jumpTo = (dotIndex) => {
+    setDirection(dotIndex >= index ? 1 : -1)
+    setIndex(dotIndex)
   }
 
   return (
@@ -71,7 +79,7 @@ export default function Testimonials() {
 
         <Reveal className="testi-card-wrap" delay={0.15} amount={0.15}>
           <div
-            className="testi-card"
+            className={`testi-card ${paused ? 'is-paused' : ''}`}
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
             onFocus={() => setPaused(true)}
@@ -85,10 +93,10 @@ export default function Testimonials() {
               <AnimatePresence mode="wait" initial={false}>
                 <motion.figure
                   key={active.name}
-                  initial={reduce ? false : { opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduce ? undefined : { opacity: 0, y: -14 }}
-                  transition={{ duration: 0.45, ease: EASE }}
+                  initial={reduce ? false : { opacity: 0, x: direction * 32 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={reduce ? undefined : { opacity: 0, x: direction * -32 }}
+                  transition={{ duration: 0.5, ease: EASE }}
                 >
                   <div className="testi-stars" aria-label={`${active.rating} out of 5 stars`}>
                     {Array.from({ length: active.rating }).map((_, starIndex) => (
@@ -111,6 +119,14 @@ export default function Testimonials() {
               </AnimatePresence>
             </div>
 
+            <span
+              className="testi-progress"
+              key={`${active.name}-${index}-${paused}`}
+              aria-hidden="true"
+            >
+              <span />
+            </span>
+
             <div className="testi-controls">
               <div className="testi-dots">
                 {TESTIMONIALS.map((item, dotIndex) => (
@@ -120,7 +136,7 @@ export default function Testimonials() {
                     className={dotIndex === index ? 'is-active' : ''}
                     aria-label={`Show testimonial from ${item.name}`}
                     aria-current={dotIndex === index}
-                    onClick={() => setIndex(dotIndex)}
+                    onClick={() => jumpTo(dotIndex)}
                   />
                 ))}
               </div>

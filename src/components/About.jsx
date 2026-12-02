@@ -3,6 +3,7 @@ import SectionHeader from './ui/SectionHeader'
 import Reveal from './ui/Reveal'
 import Counter from './ui/Counter'
 import { STATS } from '../data/site'
+import { asset } from '../utils/asset'
 
 const HIGHLIGHTS = [
   'Design and engineering in the same room',
@@ -18,7 +19,7 @@ export default function About() {
         <Reveal className="about-media-col" y={40} amount={0.15}>
           <div className="about-media">
             <img
-              src="/images/studio.jpg"
+              src={asset('/images/studio.jpg')}
               alt="The TechWebDeveloper team collaborating around a studio table"
               width="1200"
               height="1400"

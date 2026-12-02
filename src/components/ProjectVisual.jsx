@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { asset } from '../utils/asset'
 
 function NovaVisual() {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
@@ -139,7 +140,7 @@ function AtelierVisual() {
           </div>
 
           <div className="pv-shop-hero">
-            <img src="/images/fashion.jpg" alt="" loading="lazy" />
+            <img src={asset('/images/fashion.jpg')} alt="" loading="lazy" />
             <span className="pv-shop-shade" aria-hidden="true" />
             <div className="pv-shop-copy">
               <small>Spring / Summer 26</small>
@@ -157,7 +158,12 @@ function AtelierVisual() {
 
           <div className="pv-shop-row">
             <div className="pv-product">
-              <img src="/images/fashion.jpg" alt="" loading="lazy" style={{ objectPosition: '20% 20%' }} />
+              <img
+                src={asset('/images/fashion.jpg')}
+                alt=""
+                loading="lazy"
+                style={{ objectPosition: '20% 20%' }}
+              />
               <span>Quilted tote — $420</span>
             </div>
             <div className="pv-product pv-product--tone">
@@ -165,7 +171,12 @@ function AtelierVisual() {
               <span>Silk shirt — $280</span>
             </div>
             <div className="pv-product">
-              <img src="/images/fashion.jpg" alt="" loading="lazy" style={{ objectPosition: '70% 30%' }} />
+              <img
+                src={asset('/images/fashion.jpg')}
+                alt=""
+                loading="lazy"
+                style={{ objectPosition: '70% 30%' }}
+              />
               <span>Tailored trouser — $340</span>
             </div>
           </div>
@@ -288,7 +299,7 @@ function PulseFitVisual() {
       <div className="pv-phone pv-phone--front">
         <span className="pv-phone-notch" />
         <div className="pv-fit-photo">
-          <img src="/images/fitness.jpg" alt="" loading="lazy" />
+          <img src={asset('/images/fitness.jpg')} alt="" loading="lazy" />
           <span className="pv-fit-shade" aria-hidden="true" />
           <div className="pv-fit-rings">
             <svg viewBox="0 0 120 120" aria-hidden="true">

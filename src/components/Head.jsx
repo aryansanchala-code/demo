@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Dribbble, Github, Instagram, Linkedin } from 'lucide-react'
 import Logo from './ui/Logo'
+import Magnetic from './ui/Magnetic'
 import { NAV_LINKS, SOCIALS } from '../data/site'
 
 const SOCIAL_ICONS = {
@@ -96,14 +97,16 @@ export default function Head() {
             <span className="pulse-dot" aria-hidden="true" />
             Booking Q1 2027
           </span>
-          <a
+          <Magnetic
+            as="a"
             href="#contact"
             className="head-cta"
+            strength={0.24}
             onClick={(event) => goTo(event, '#contact')}
           >
             Start a project
             <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
+          </Magnetic>
 
           <button
             type="button"

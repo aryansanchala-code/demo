@@ -74,7 +74,6 @@ export default function Preloader({ onReveal, onFinish }) {
       cancelAnimationFrame(raf)
       window.clearTimeout(hold)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduce])
 
   useEffect(() => {

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -11,10 +12,22 @@ import Logo from './ui/Logo'
 import { SOCIALS } from '../data/site'
 
 const SOCIAL_ICONS = { github: Github, linkedin: Linkedin, dribbble: Dribbble, instagram: Instagram }
+const EASE = [0.22, 1, 0.36, 1]
 
 export default function Footer() {
+  const reduce = useReducedMotion()
   const [email, setEmail] = useState('')
   const [state, setState] = useState('idle')
+
+  const reveal = (delay = 0) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 26 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, amount: 0.2 },
+          transition: { duration: 0.75, delay, ease: EASE },
+        }
 
   const subscribe = (event) => {
     event.preventDefault()
@@ -31,7 +44,7 @@ export default function Footer() {
       <div className="footer-glow" aria-hidden="true" />
 
       <div className="container footer-top">
-        <div className="footer-brand">
+        <motion.div className="footer-brand" {...reveal()}>
           <Logo />
           <p>
             We design and build digital experiences that move people — and move business forward.
@@ -53,9 +66,9 @@ export default function Footer() {
               )
             })}
           </div>
-        </div>
+        </motion.div>
 
-        <div className="footer-links">
+        <motion.div className="footer-links" {...reveal(0.08)}>
           <div>
             <h4>Studio</h4>
             <a href="#about">About</a>
@@ -80,9 +93,9 @@ export default function Footer() {
               <ArrowUpRight size={13} aria-hidden="true" />
             </a>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="footer-news">
+        <motion.div className="footer-news" {...reveal(0.16)}>
           <h4>The studio note</h4>
           <p>A short monthly email on craft, code and shipping better products.</p>
           {state === 'done' ? (
@@ -120,13 +133,19 @@ export default function Footer() {
             </span>
           )}
           <span className="footer-news-note">No noise. Unsubscribe any time.</span>
-        </div>
+        </motion.div>
       </div>
 
       <div className="footer-mark-wrap" aria-hidden="true">
-        <span className="footer-mark">
+        <motion.span
+          className="footer-mark"
+          initial={reduce ? false : { y: '34%', opacity: 0 }}
+          whileInView={{ y: '0%', opacity: 1 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 1.15, ease: EASE }}
+        >
           TECHWEB<span>DEVELOPER</span>
-        </span>
+        </motion.span>
       </div>
 
       <div className="container footer-bottom">
